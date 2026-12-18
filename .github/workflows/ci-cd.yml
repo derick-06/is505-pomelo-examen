@@ -30,4 +30,5 @@ jobs:
       - name: Construir la imagen de Docker
         run: docker build -t pomelo:${{ github.sha }} .
       - name: Resumen
-        run: echo "Commit probado: ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Commit probado: ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
