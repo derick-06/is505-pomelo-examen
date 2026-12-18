@@ -10,5 +10,5 @@ export function minutosDelProyecto(sesiones, idProyecto) {
 // Porcentaje del presupuesto (en horas) que ya se usó, redondeado al entero más cercano.
 export function porcentajeUsado(minutos, presupuestoHoras) {
   if (!(presupuestoHoras > 0)) return 0
-  return Math.round(100 * minutos / (60 * presupuestoHoras))
+  return Math.round(10 * minutos / (60 * presupuestoHoras))
 }
