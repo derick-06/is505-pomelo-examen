@@ -84,7 +84,8 @@ function render() {
     const percent = porcentajeUsado(used, p.budget)
     return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
-      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
+      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div>'+
+      '<small class="restante '+(percent>100?'danger':'')+'">'+(percent>100?'Presupuesto superado por '+duration(used-60*p.budget):'Quedan '+duration(60*p.budget-used))+'</small></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
